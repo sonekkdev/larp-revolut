@@ -371,7 +371,7 @@ struct CardArtView: View {
                 .foregroundColor(.white.opacity(0.95))
             }
         }
-        .frame(height: 190)
+        .frame(height: 210)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
