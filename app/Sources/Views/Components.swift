@@ -1,0 +1,323 @@
+import SwiftUI
+
+struct AvatarView: View {
+    let initials: String
+    var size: CGFloat = 36
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: 0x3A3A3F), Color(hex: 0x0E0E10)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            Text(initials)
+                .font(Typo.bold(size * 0.36))
+                .foregroundColor(.white)
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+struct CircleIcon: View {
+    let symbol: String
+    var size: CGFloat = 36
+    let palette: Palette
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle().fill(palette.surface)
+                Image(systemName: symbol)
+                    .font(.system(size: size * 0.4, weight: .semibold))
+                    .foregroundColor(palette.text)
+            }
+            .frame(width: size, height: size)
+        }
+        .buttonStyle(PlainButtonStyle())
+    }
+}
+
+struct QuickAction: View {
+    let symbol: String
+    let title: String
+    let palette: Palette
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                ZStack {
+                    Circle().fill(palette.surface)
+                    Image(systemName: symbol)
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(palette.text)
+                }
+                .frame(width: 52, height: 52)
+
+                Text(title)
+                    .font(Typo.label(11.5))
+                    .foregroundColor(palette.text2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(PlainButtonStyle())
+    }
+}
+
+struct SectionHeader: View {
+    let title: String
+    let palette: Palette
+    var actionTitle: String? = nil
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(Typo.headline(18))
+                .foregroundColor(palette.text)
+            Spacer()
+            if let actionTitle = actionTitle, let action = action {
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(Typo.label(12))
+                        .foregroundColor(palette.text2)
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
+        }
+    }
+}
+
+struct TransactionRow: View {
+    let txn: Txn
+    let currency: String
+    let palette: Palette
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle().fill(palette.surface)
+                Image(systemName: txn.symbol)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundColor(palette.text)
+            }
+            .frame(width: 42, height: 42)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(txn.merchant)
+                    .font(Typo.label(15))
+                    .foregroundColor(palette.text)
+                    .lineLimit(1)
+                Text(txn.note)
+                    .font(Typo.body(12))
+                    .foregroundColor(palette.text2)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 8)
+
+            Text(Money.formatSigned(txn.amount, currency: currency))
+                .font(Typo.bold(14))
+                .foregroundColor(txn.isIncoming ? palette.green : palette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .padding(.vertical, 9)
+        .contentShape(Rectangle())
+    }
+}
+
+struct WalletCard: View {
+    let wallet: Wallet
+    let palette: Palette
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Text(flagEmoji(for: wallet.currency))
+                    .font(.system(size: 16))
+                Text(wallet.currency)
+                    .font(Typo.label(12))
+                    .foregroundColor(palette.text2)
+            }
+
+            Spacer(minLength: 0)
+
+            Text(Money.format(wallet.balance, currency: wallet.currency))
+                .font(Typo.headline(17))
+                .foregroundColor(palette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+
+            Text(wallet.name)
+                .font(Typo.body(11))
+                .foregroundColor(palette.text2)
+                .lineLimit(1)
+        }
+        .padding(14)
+        .frame(width: 158, height: 100, alignment: .leading)
+        .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+struct CardArtView: View {
+    var name: String
+    var last4: String = "4291"
+    var frozen: Bool = false
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: 0xD81E5B), Color(hex: 0x7B2FF7), Color(hex: 0x2F5BFF)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text("Revolut")
+                        .font(Typo.headline(20))
+                        .foregroundColor(.white)
+                    Spacer()
+                    Text("VISA")
+                        .font(Typo.bold(14))
+                        .italic()
+                        .foregroundColor(.white.opacity(0.9))
+                }
+
+                Spacer()
+
+                RoundedRectangle(cornerRadius: 3, style: .continuous)
+                    .fill(Color(hex: 0xD9C27A))
+                    .frame(width: 34, height: 25)
+
+                Spacer()
+
+                Text("••••  \(last4)")
+                    .font(Typo.label(15))
+                    .foregroundColor(.white.opacity(0.85))
+
+                Text(name.uppercased())
+                    .font(Typo.label(10.5))
+                    .foregroundColor(.white.opacity(0.55))
+                    .padding(.top, 4)
+                    .lineLimit(1)
+            }
+            .padding(18)
+
+            if frozen {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(Color.white.opacity(0.06))
+                Image(systemName: "snowflake")
+                    .font(.system(size: 34, weight: .light))
+                    .foregroundColor(.white.opacity(0.92))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .frame(height: 190)
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+}
+
+struct Sparkline: View {
+    var values: [Double]
+    var color: Color
+    var fill: Bool = true
+
+    var body: some View {
+        GeometryReader { geo in
+            let points = self.points(in: geo.size)
+            ZStack {
+                if fill, points.count > 1 {
+                    Path { path in
+                        path.move(to: CGPoint(x: 0, y: geo.size.height))
+                        for point in points { path.addLine(to: point) }
+                        path.addLine(to: CGPoint(x: geo.size.width, y: geo.size.height))
+                        path.closeSubpath()
+                    }
+                    .fill(
+                        LinearGradient(
+                            colors: [color.opacity(0.20), color.opacity(0.0)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                }
+
+                if points.count > 1 {
+                    Path { path in
+                        path.move(to: points[0])
+                        for point in points.dropFirst() { path.addLine(to: point) }
+                    }
+                    .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                }
+            }
+        }
+    }
+
+    private func points(in size: CGSize) -> [CGPoint] {
+        guard values.count > 1, let minValue = values.min(), let maxValue = values.max() else {
+            return []
+        }
+        let range = max(maxValue - minValue, 0.0001)
+        return values.enumerated().map { index, value in
+            let x = size.width * CGFloat(index) / CGFloat(values.count - 1)
+            let y = size.height - CGFloat((value - minValue) / range) * size.height
+            return CGPoint(x: x, y: y)
+        }
+    }
+}
+
+struct TrendChip: View {
+    let text: String
+    let positive: Bool
+    let palette: Palette
+
+    var body: some View {
+        Text(text)
+            .font(Typo.label(11))
+            .foregroundColor(positive ? palette.green : palette.red)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background((positive ? palette.green : palette.red).opacity(0.12), in: Capsule())
+    }
+}
+
+struct DemoChip: View {
+    var body: some View {
+        Text("DEMO")
+            .font(Typo.bold(9))
+            .foregroundColor(.white)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 3)
+            .background(Brand.blue, in: Capsule())
+    }
+}
+
+struct DividerLine: View {
+    let palette: Palette
+    var body: some View {
+        Rectangle()
+            .fill(palette.sep)
+            .frame(height: 0.5)
+    }
+}
+
+struct Grabber: View {
+    let palette: Palette
+    var body: some View {
+        Capsule()
+            .fill(palette.text3.opacity(0.45))
+            .frame(width: 36, height: 5)
+    }
+}

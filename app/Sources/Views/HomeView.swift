@@ -1,0 +1,279 @@
+import SwiftUI
+
+struct HomeView: View {
+    @EnvironmentObject private var state: LarpState
+    @Environment(\.colorScheme) private var scheme
+
+    var openLarp: () -> Void
+    var openProfile: () -> Void
+
+    @State private var selectedTxn: Txn?
+    @State private var showAllTransactions = false
+    @State private var showCard = false
+
+    private var palette: Palette { Palette(scheme: scheme) }
+
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 22) {
+                topBar
+                hero
+                accountsBlock
+                cardsBlock
+                transactionsBlock
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 6)
+            .padding(.bottom, 28)
+        }
+        .background(palette.bg)
+        .sheet(item: $selectedTxn) { txn in
+            TransactionDetailView(txn: txn, currency: state.primaryCurrency)
+        }
+        .sheet(isPresented: $showAllTransactions) {
+            AllTransactionsView()
+        }
+        .sheet(isPresented: $showCard) {
+            CardSheet()
+        }
+    }
+
+    // MARK: - Top bar
+
+    private var topBar: some View {
+        HStack(spacing: 10) {
+            Button(action: openProfile) {
+                AvatarView(initials: state.data.persona.initials, size: 34)
+            }
+            .buttonStyle(PlainButtonStyle())
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Personal")
+                    .font(Typo.label(15))
+                    .foregroundColor(palette.text)
+                Text(state.data.persona.plan)
+                    .font(Typo.body(11))
+                    .foregroundColor(palette.text2)
+            }
+
+            Spacer()
+
+            CircleIcon(symbol: "ellipsis", size: 34, palette: palette, action: openProfile)
+            CircleIcon(symbol: "bell", size: 34, palette: palette, action: openProfile)
+        }
+        .padding(.horizontal, 4)
+    }
+
+    // MARK: - Hero
+
+    private var hero: some View {
+        ZStack(alignment: .bottom) {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: heroColors,
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+
+            Circle()
+                .fill(Color(hex: 0x2F6BFF).opacity(0.45))
+                .frame(width: 260, height: 260)
+                .blur(radius: 70)
+                .offset(y: -120)
+
+            VStack(spacing: 4) {
+                Text("Personal · \(state.primaryCurrency)")
+                    .font(Typo.body(13))
+                    .foregroundColor(.white.opacity(0.62))
+
+                balanceText
+                    .contentShape(Rectangle())
+                    .onTapGesture(count: 3, perform: openLarp)
+
+                Button(action: openLarp) {
+                    Text("Accounts")
+                        .font(Typo.label(12.5))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(Color.white.opacity(0.16), in: Capsule())
+                }
+                .buttonStyle(PlainButtonStyle())
+                .padding(.top, 8)
+            }
+            .padding(.bottom, 96)
+
+            HStack(spacing: 0) {
+                heroAction("plus", "Add money", openLarp)
+                heroAction("arrow.left.arrow.right", "Move", openLarp)
+                heroAction("info.circle", "Info", openLarp)
+                heroAction("ellipsis", "More", openProfile)
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 18)
+        }
+        .frame(height: 372)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+
+    private var heroColors: [Color] {
+        switch state.primaryCurrency {
+        case "USD": return [Color(hex: 0x0C3B2E), Color(hex: 0x03100C)]
+        case "EUR": return [Color(hex: 0x2A1650), Color(hex: 0x080411)]
+        case "PLN": return [Color(hex: 0x3B1616), Color(hex: 0x100505)]
+        default: return [Color(hex: 0x102A5C), Color(hex: 0x04070F)]
+        }
+    }
+
+    private var balanceText: some View {
+        Group {
+            if state.data.hideBalance {
+                Text("••••••")
+                    .font(Typo.display(50))
+                    .foregroundColor(.white)
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 1) {
+                    Text(balanceParts.0)
+                        .font(Typo.display(50))
+                    Text(balanceParts.1)
+                        .font(Typo.display(24))
+                        .opacity(0.85)
+                }
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+            }
+        }
+    }
+
+    private var balanceParts: (String, String) {
+        let text = Money.format(state.total, currency: state.primaryCurrency)
+        guard let dot = text.lastIndex(of: ".") else { return (text, "") }
+        return (String(text[..<dot]), String(text[dot...]))
+    }
+
+    private func heroAction(_ symbol: String, _ title: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                ZStack {
+                    Circle().fill(Color.white.opacity(0.14))
+                    Image(systemName: symbol)
+                        .font(.system(size: 19, weight: .semibold))
+                        .foregroundColor(.white)
+                }
+                .frame(width: 54, height: 54)
+
+                Text(title)
+                    .font(Typo.label(11.5))
+                    .foregroundColor(.white.opacity(0.85))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(PlainButtonStyle())
+    }
+
+    // MARK: - Accounts
+
+    private var accountsBlock: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(title: "Accounts", palette: palette, actionTitle: "See all", action: openLarp)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(state.data.wallets) { wallet in
+                        Button(action: openLarp) {
+                            WalletCard(wallet: wallet, palette: palette)
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                    }
+
+                    Button(action: openLarp) {
+                        VStack(spacing: 8) {
+                            Image(systemName: "plus")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(palette.text2)
+                            Text("Add account")
+                                .font(Typo.label(11))
+                                .foregroundColor(palette.text2)
+                        }
+                        .frame(width: 110, height: 100)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(palette.sep, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                        )
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                }
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    // MARK: - Cards
+
+    private var cardsBlock: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(
+                title: "Cards",
+                palette: palette,
+                actionTitle: "Manage",
+                action: { showCard = true }
+            )
+
+            Button(action: { showCard = true }) {
+                CardArtView(name: state.data.persona.fullName)
+            }
+            .buttonStyle(PlainButtonStyle())
+        }
+    }
+
+    // MARK: - Transactions
+
+    private var transactionsBlock: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(
+                title: "Transactions",
+                palette: palette,
+                actionTitle: "See all",
+                action: { showAllTransactions = true }
+            )
+
+            VStack(spacing: 0) {
+                ForEach(transactionPreview, id: \.element.id) { item in
+                    Button {
+                        selectedTxn = item.element
+                    } label: {
+                        TransactionRow(txn: item.element, currency: state.primaryCurrency, palette: palette)
+                            .padding(.horizontal, 14)
+                    }
+                    .buttonStyle(PlainButtonStyle())
+
+                    if item.offset < transactionPreview.count - 1 {
+                        DividerLine(palette: palette)
+                            .padding(.leading, 68)
+                    }
+                }
+
+                DividerLine(palette: palette)
+
+                Button(action: { showAllTransactions = true }) {
+                    Text("See all")
+                        .font(Typo.label(13))
+                        .foregroundColor(palette.text)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
+            .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+    }
+
+    private var transactionPreview: [(offset: Int, element: Txn)] {
+        Array(state.data.transactions.prefix(6).enumerated())
+    }
+}

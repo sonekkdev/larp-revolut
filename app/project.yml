@@ -1,0 +1,61 @@
+name: LarpRevolut
+options:
+  bundleIdPrefix: com.larp
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  Revolut:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.larp.revolut
+        PRODUCT_NAME: Revolut
+        MARKETING_VERSION: "10.146"
+        CURRENT_PROJECT_VERSION: "32504"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Revolut
+        CFBundleName: Revolut
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: en
+        LSRequiresIPhoneOS: true
+        LSApplicationCategoryType: public.app-category.finance
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSupportsIndirectInputEvents: true
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+          NSAllowsLocalNetworking: false
+        UIAppFonts:
+          - AeonikProRevolut-Black.otf
+          - AeonikProRevolut-Medium.otf
+          - Inter-Regular.otf
+          - Inter-Medium.otf
+          - Inter-Bold.otf
+          - Inter-ExtraBold.otf
+    scheme:
+      testTargets: []
+      gatherCoverageData: false

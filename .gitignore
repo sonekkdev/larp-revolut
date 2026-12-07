@@ -1,0 +1,8 @@
+work/
+reference/
+__pycache__/
+*.pyc
+app/build/
+out/
+*.ipa
+.DS_Store
