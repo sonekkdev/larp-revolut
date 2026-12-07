@@ -68,3 +68,13 @@ func flagEmoji(for currency: String) -> String {
     default: return "🏦"
     }
 }
+
+func relativeDayLabel(_ date: Date) -> String {
+    let calendar = Calendar.current
+    if calendar.isDateInToday(date) { return "Dzisiaj" }
+    if calendar.isDateInYesterday(date) { return "Wczoraj" }
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "pl_PL")
+    formatter.dateFormat = "d MMM"
+    return formatter.string(from: date)
+}

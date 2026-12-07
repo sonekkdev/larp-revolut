@@ -158,7 +158,7 @@ struct TransactionRow: View {
                     .font(Typo.label(15))
                     .foregroundColor(palette.text)
                     .lineLimit(1)
-                Text(txn.note)
+                Text("\(relativeDayLabel(txn.date)) · \(txn.note)")
                     .font(Typo.body(12))
                     .foregroundColor(palette.text2)
                     .lineLimit(1)
@@ -223,65 +223,168 @@ struct WalletCard: View {
     }
 }
 
+struct ChipMark: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 4.5, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: 0xF0E2B6), Color(hex: 0xC9A55E), Color(hex: 0xF6ECC9)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+
+            VStack(spacing: 4) {
+                Capsule().fill(Color.black.opacity(0.16)).frame(height: 0.7)
+                Capsule().fill(Color.black.opacity(0.16)).frame(height: 0.7)
+            }
+            .padding(.horizontal, 6)
+
+            HStack(spacing: 4) {
+                Capsule().fill(Color.black.opacity(0.16)).frame(width: 0.7)
+                Capsule().fill(Color.black.opacity(0.16)).frame(width: 0.7)
+            }
+            .padding(.vertical, 6)
+        }
+        .frame(width: 38, height: 28)
+        .overlay(
+            RoundedRectangle(cornerRadius: 4.5, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.28), lineWidth: 0.5)
+        )
+    }
+}
+
+struct ContactlessMark: View {
+    var body: some View {
+        ZStack {
+            ForEach(0..<3, id: \.self) { index in
+                Path { path in
+                    let radius = CGFloat(7 + index * 5)
+                    path.addArc(
+                        center: CGPoint(x: 2, y: 14),
+                        radius: radius,
+                        startAngle: .degrees(-52),
+                        endAngle: .degrees(52),
+                        clockwise: false
+                    )
+                }
+                .stroke(
+                    Color.white.opacity(0.85 - Double(index) * 0.2),
+                    style: StrokeStyle(lineWidth: 1.4, lineCap: .round)
+                )
+            }
+        }
+        .frame(width: 22, height: 28)
+    }
+}
+
 struct CardArtView: View {
     var name: String
     var last4: String = "4291"
     var frozen: Bool = false
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [Color(hex: 0xD81E5B), Color(hex: 0x7B2FF7), Color(hex: 0x2F5BFF)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(Color(hex: 0x08080A))
+
+            LinearGradient(
+                colors: [Color.white.opacity(0.10), Color.white.opacity(0.02), Color.clear],
+                startPoint: .topLeading,
+                endPoint: .center
+            )
+
+            RadialGradient(
+                colors: [Color.white.opacity(0.05), Color.clear],
+                center: .topTrailing,
+                startRadius: 0,
+                endRadius: 220
+            )
+
+            Image("HeroGrain")
+                .resizable(resizingMode: .tile)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .opacity(0.5)
+                .blendMode(.overlay)
 
             VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Text("Revolut")
-                        .font(Typo.headline(20))
-                        .foregroundColor(.white)
+                HStack(alignment: .top) {
+                    Image("RevolutWordmark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 88)
                     Spacer()
-                    Text("VISA")
-                        .font(Typo.bold(14))
-                        .italic()
-                        .foregroundColor(.white.opacity(0.9))
+                    Image("Contactless")
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20)
+                        .foregroundColor(.white.opacity(0.72))
                 }
 
                 Spacer()
 
-                RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(Color(hex: 0xD9C27A))
-                    .frame(width: 34, height: 25)
+                HStack(alignment: .center) {
+                    ChipMark()
+                    Spacer()
+                    Image("VisaWordmark")
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 46)
+                        .foregroundColor(.white.opacity(0.78))
+                }
 
                 Spacer()
 
                 Text("••••  \(last4)")
                     .font(Typo.label(15))
-                    .foregroundColor(.white.opacity(0.85))
+                    .tracking(1.6)
+                    .foregroundColor(.white.opacity(0.8))
 
                 Text(name.uppercased())
-                    .font(Typo.label(10.5))
-                    .foregroundColor(.white.opacity(0.55))
-                    .padding(.top, 4)
+                    .font(Typo.label(10))
+                    .tracking(1.4)
+                    .foregroundColor(.white.opacity(0.4))
+                    .padding(.top, 5)
                     .lineLimit(1)
             }
             .padding(18)
 
             if frozen {
+                Image("FrozenLayer")
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(0.5)
+                    .blendMode(.screen)
+
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Color.white.opacity(0.06))
-                Image(systemName: "snowflake")
-                    .font(.system(size: 34, weight: .light))
-                    .foregroundColor(.white.opacity(0.92))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .fill(Color.black.opacity(0.28))
+
+                VStack(spacing: 8) {
+                    Image(systemName: "snowflake")
+                        .font(.system(size: 26, weight: .light))
+                    Text("Karta zamrożona")
+                        .font(Typo.label(11))
+                }
+                .foregroundColor(.white.opacity(0.95))
             }
         }
         .frame(height: 190)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.18), Color.white.opacity(0.03)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.8
+                )
+        )
+        .shadow(color: Color.black.opacity(0.55), radius: 26, x: 0, y: 16)
     }
 }
 
