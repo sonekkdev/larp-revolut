@@ -79,6 +79,7 @@ struct CircleIcon: View {
                     .foregroundColor(palette.text)
             }
             .frame(width: size, height: size)
+            .shadow(color: Color.black.opacity(palette.isDark ? 0.35 : 0.08), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -205,7 +206,20 @@ struct WalletCard: View {
         }
         .padding(14)
         .frame(width: 158, height: 100, alignment: .leading)
-        .background(palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [palette.surface2.opacity(0.9), palette.surface],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(palette.isDark ? Color.white.opacity(0.05) : Color.black.opacity(0.04), lineWidth: 0.6)
+        )
     }
 }
 

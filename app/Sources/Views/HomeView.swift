@@ -71,17 +71,44 @@ struct HomeView: View {
             RoundedRectangle(cornerRadius: 28, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: heroColors,
+                        colors: [Color(hex: 0x0A1B3D), Color(hex: 0x050C1D), Color(hex: 0x010206)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
                 )
 
-            Circle()
-                .fill(Color(hex: 0x2F6BFF).opacity(0.32))
-                .frame(width: 260, height: 260)
-                .blur(radius: 70)
-                .offset(y: -120)
+            RadialGradient(
+                colors: [Color(hex: 0x2F6BFF).opacity(0.55), Color(hex: 0x2F6BFF).opacity(0.0)],
+                center: UnitPoint(x: 0.88, y: 0.02),
+                startRadius: 0,
+                endRadius: 330
+            )
+
+            RadialGradient(
+                colors: [Color(hex: 0x7C3AED).opacity(0.30), Color(hex: 0x7C3AED).opacity(0.0)],
+                center: UnitPoint(x: 0.04, y: 0.06),
+                startRadius: 0,
+                endRadius: 300
+            )
+
+            RadialGradient(
+                colors: [Color(hex: 0x22D3EE).opacity(0.15), Color(hex: 0x22D3EE).opacity(0.0)],
+                center: UnitPoint(x: 0.10, y: 0.96),
+                startRadius: 0,
+                endRadius: 250
+            )
+
+            LinearGradient(
+                colors: [Color.clear, Color.black.opacity(0.34)],
+                startPoint: UnitPoint(x: 0.5, y: 0.42),
+                endPoint: .bottom
+            )
+
+            Image("HeroGrain")
+                .resizable(resizingMode: .tile)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .opacity(0.55)
+                .blendMode(.overlay)
 
             VStack(spacing: 4) {
                 Text("Prywatne · \(state.primaryCurrency)")
@@ -116,15 +143,18 @@ struct HomeView: View {
         }
         .frame(height: 372)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-    }
-
-    private var heroColors: [Color] {
-        switch state.primaryCurrency {
-        case "USD": return [Color(hex: 0x0C3B2E), Color(hex: 0x03100C)]
-        case "EUR": return [Color(hex: 0x2A1650), Color(hex: 0x080411)]
-        case "PLN": return [Color(hex: 0x3B1616), Color(hex: 0x100505)]
-        default: return [Color(hex: 0x0B1E42), Color(hex: 0x03060D)]
-        }
+        .overlay(
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.16), Color.white.opacity(0.02)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.8
+                )
+        )
+        .shadow(color: Color.black.opacity(0.45), radius: 30, x: 0, y: 18)
     }
 
     private var balanceText: some View {
@@ -133,6 +163,7 @@ struct HomeView: View {
                 Text("••••••")
                     .font(Typo.display(50))
                     .foregroundColor(.white)
+                    .shadow(color: Color.black.opacity(0.28), radius: 14, x: 0, y: 6)
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 1) {
                     Text(balanceParts.0)
@@ -144,6 +175,7 @@ struct HomeView: View {
                 .foregroundColor(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
+                .shadow(color: Color.black.opacity(0.28), radius: 14, x: 0, y: 6)
             }
         }
     }
@@ -164,6 +196,7 @@ struct HomeView: View {
                         .foregroundColor(.white)
                 }
                 .frame(width: 54, height: 54)
+                .shadow(color: Color.black.opacity(0.25), radius: 12, x: 0, y: 6)
 
                 Text(title)
                     .font(Typo.label(11.5))
