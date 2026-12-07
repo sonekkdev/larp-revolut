@@ -55,8 +55,12 @@ enum Money {
 
     static func number(_ value: Double) -> String {
         let f = NumberFormatter()
-        f.locale = Locale(identifier: "pl_PL")
+        f.locale = Locale(identifier: "en_US_POSIX")
         f.numberStyle = .decimal
+        f.usesGroupingSeparator = true
+        f.groupingSize = 3
+        f.groupingSeparator = " "
+        f.decimalSeparator = ","
         f.minimumFractionDigits = 2
         f.maximumFractionDigits = 2
         let raw = f.string(from: NSNumber(value: abs(value))) ?? String(format: "%.2f", abs(value))

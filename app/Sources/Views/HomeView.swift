@@ -19,6 +19,7 @@ struct HomeView: View {
                 topBar
                 hero
                 cardsBlock
+                    .padding(.bottom, 10)
                 accountsBlock
                 transactionsBlock
             }
@@ -71,36 +72,42 @@ struct HomeView: View {
             RoundedRectangle(cornerRadius: 28, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: 0x060B16), Color(hex: 0x03060D), Color(hex: 0x010204)],
+                        colors: [Color(hex: 0x04070D), Color(hex: 0x020409), Color(hex: 0x010203)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
                 )
 
-            RadialGradient(
-                colors: [Color(hex: 0x2F6BFF).opacity(0.38), Color(hex: 0x2F6BFF).opacity(0.0)],
-                center: UnitPoint(x: 0.50, y: 0.40),
-                startRadius: 0,
-                endRadius: 300
+            LinearGradient(
+                colors: [Color.white.opacity(0.05), Color.white.opacity(0.0)],
+                startPoint: .topLeading,
+                endPoint: .center
             )
 
             RadialGradient(
-                colors: [Color(hex: 0x6D5BFF).opacity(0.14), Color(hex: 0x6D5BFF).opacity(0.0)],
+                colors: [Color(hex: 0x2F6BFF).opacity(0.30), Color(hex: 0x2F6BFF).opacity(0.0)],
+                center: UnitPoint(x: 0.50, y: 0.44),
+                startRadius: 0,
+                endRadius: 290
+            )
+
+            RadialGradient(
+                colors: [Color(hex: 0x6D5BFF).opacity(0.10), Color(hex: 0x6D5BFF).opacity(0.0)],
                 center: UnitPoint(x: 0.92, y: 0.02),
                 startRadius: 0,
                 endRadius: 240
             )
 
             RadialGradient(
-                colors: [Color(hex: 0x22D3EE).opacity(0.08), Color(hex: 0x22D3EE).opacity(0.0)],
+                colors: [Color(hex: 0x22D3EE).opacity(0.06), Color(hex: 0x22D3EE).opacity(0.0)],
                 center: UnitPoint(x: 0.08, y: 0.92),
                 startRadius: 0,
                 endRadius: 220
             )
 
             LinearGradient(
-                colors: [Color.clear, Color.black.opacity(0.42)],
-                startPoint: UnitPoint(x: 0.5, y: 0.30),
+                colors: [Color.clear, Color.black.opacity(0.50)],
+                startPoint: UnitPoint(x: 0.5, y: 0.26),
                 endPoint: .bottom
             )
 
@@ -130,7 +137,7 @@ struct HomeView: View {
                 .buttonStyle(PlainButtonStyle())
                 .padding(.top, 8)
             }
-            .padding(.bottom, 96)
+            .padding(.bottom, 92)
 
             HStack(spacing: 0) {
                 heroAction("plus", "Doładuj", openLarp)
@@ -139,9 +146,9 @@ struct HomeView: View {
                 heroAction("ellipsis", "Więcej", openProfile)
             }
             .padding(.horizontal, 12)
-            .padding(.bottom, 18)
+            .padding(.bottom, 16)
         }
-        .frame(height: 372)
+        .frame(height: 356)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 28, style: .continuous)

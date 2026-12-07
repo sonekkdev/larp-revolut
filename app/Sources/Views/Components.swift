@@ -51,15 +51,21 @@ struct GlassCircleBackground: View {
     var body: some View {
         ZStack {
             Circle().fill(.ultraThinMaterial)
-            Circle().fill(Color.white.opacity(0.05))
+            Circle().fill(
+                LinearGradient(
+                    colors: [Color.white.opacity(0.14), Color.white.opacity(0.03)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
             Circle()
                 .strokeBorder(
                     LinearGradient(
-                        colors: [Color.white.opacity(strokeOpacity), Color.white.opacity(0.04)],
+                        colors: [Color.white.opacity(strokeOpacity), Color.white.opacity(0.05)],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ),
-                    lineWidth: 0.6
+                    lineWidth: 0.8
                 )
         }
     }
@@ -68,7 +74,14 @@ struct GlassCircleBackground: View {
 extension View {
     func glassPill(strokeOpacity: Double = 0.18) -> some View {
         self
-            .background(Color.white.opacity(0.05), in: Capsule())
+            .background(
+                LinearGradient(
+                    colors: [Color.white.opacity(0.12), Color.white.opacity(0.03)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                ),
+                in: Capsule()
+            )
             .background(.ultraThinMaterial, in: Capsule())
             .overlay(
                 Capsule()
@@ -78,7 +91,7 @@ extension View {
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         ),
-                        lineWidth: 0.6
+                        lineWidth: 0.8
                     )
             )
     }
@@ -253,29 +266,42 @@ struct ChipMark: View {
             RoundedRectangle(cornerRadius: 4.5, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: 0xF0E2B6), Color(hex: 0xC9A55E), Color(hex: 0xF6ECC9)],
+                        colors: [Color(hex: 0xF6E8BE), Color(hex: 0xD8BC78), Color(hex: 0xB8934A), Color(hex: 0xEBD9A8)],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
                 )
 
-            VStack(spacing: 4) {
-                Capsule().fill(Color.black.opacity(0.16)).frame(height: 0.7)
-                Capsule().fill(Color.black.opacity(0.16)).frame(height: 0.7)
+            VStack(spacing: 3) {
+                Capsule().fill(Color.black.opacity(0.20)).frame(height: 0.7)
+                Capsule().fill(Color.black.opacity(0.20)).frame(height: 0.7)
+                Capsule().fill(Color.black.opacity(0.20)).frame(height: 0.7)
             }
             .padding(.horizontal, 6)
 
             HStack(spacing: 4) {
-                Capsule().fill(Color.black.opacity(0.16)).frame(width: 0.7)
-                Capsule().fill(Color.black.opacity(0.16)).frame(width: 0.7)
+                Capsule().fill(Color.black.opacity(0.20)).frame(width: 0.7)
+                Capsule().fill(Color.black.opacity(0.20)).frame(width: 0.7)
             }
             .padding(.vertical, 6)
+
+            RoundedRectangle(cornerRadius: 1.2, style: .continuous)
+                .fill(Color.black.opacity(0.10))
+                .frame(width: 12, height: 8)
         }
-        .frame(width: 38, height: 28)
+        .frame(width: 40, height: 30)
         .overlay(
             RoundedRectangle(cornerRadius: 4.5, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.28), lineWidth: 0.5)
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.55), Color.white.opacity(0.12)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.6
+                )
         )
+        .shadow(color: Color.black.opacity(0.25), radius: 3, x: 0, y: 1)
     }
 }
 
