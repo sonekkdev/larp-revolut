@@ -9,7 +9,7 @@ struct HomeView: View {
 
     @State private var selectedTxn: Txn?
     @State private var showAllTransactions = false
-    @State private var showCard = false
+    @State private var showCard = ProcessInfo.processInfo.arguments.contains("-LarpShowCard")
 
     private var palette: Palette { Palette(scheme: scheme) }
 
@@ -18,8 +18,8 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 22) {
                 topBar
                 hero
-                accountsBlock
                 cardsBlock
+                accountsBlock
                 transactionsBlock
             }
             .padding(.horizontal, 16)
@@ -71,36 +71,36 @@ struct HomeView: View {
             RoundedRectangle(cornerRadius: 28, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: 0x0A1B3D), Color(hex: 0x050C1D), Color(hex: 0x010206)],
+                        colors: [Color(hex: 0x060B16), Color(hex: 0x03060D), Color(hex: 0x010204)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
                 )
 
             RadialGradient(
-                colors: [Color(hex: 0x2F6BFF).opacity(0.55), Color(hex: 0x2F6BFF).opacity(0.0)],
-                center: UnitPoint(x: 0.88, y: 0.02),
-                startRadius: 0,
-                endRadius: 330
-            )
-
-            RadialGradient(
-                colors: [Color(hex: 0x7C3AED).opacity(0.30), Color(hex: 0x7C3AED).opacity(0.0)],
-                center: UnitPoint(x: 0.04, y: 0.06),
+                colors: [Color(hex: 0x2F6BFF).opacity(0.38), Color(hex: 0x2F6BFF).opacity(0.0)],
+                center: UnitPoint(x: 0.50, y: 0.40),
                 startRadius: 0,
                 endRadius: 300
             )
 
             RadialGradient(
-                colors: [Color(hex: 0x22D3EE).opacity(0.15), Color(hex: 0x22D3EE).opacity(0.0)],
-                center: UnitPoint(x: 0.10, y: 0.96),
+                colors: [Color(hex: 0x6D5BFF).opacity(0.14), Color(hex: 0x6D5BFF).opacity(0.0)],
+                center: UnitPoint(x: 0.92, y: 0.02),
                 startRadius: 0,
-                endRadius: 250
+                endRadius: 240
+            )
+
+            RadialGradient(
+                colors: [Color(hex: 0x22D3EE).opacity(0.08), Color(hex: 0x22D3EE).opacity(0.0)],
+                center: UnitPoint(x: 0.08, y: 0.92),
+                startRadius: 0,
+                endRadius: 220
             )
 
             LinearGradient(
-                colors: [Color.clear, Color.black.opacity(0.34)],
-                startPoint: UnitPoint(x: 0.5, y: 0.42),
+                colors: [Color.clear, Color.black.opacity(0.42)],
+                startPoint: UnitPoint(x: 0.5, y: 0.30),
                 endPoint: .bottom
             )
 
@@ -258,7 +258,15 @@ struct HomeView: View {
             )
 
             Button(action: { showCard = true }) {
-                CardArtView(name: state.data.persona.fullName)
+                ZStack {
+                    RoundedRectangle(cornerRadius: 60, style: .continuous)
+                        .fill(Color(hex: 0x2F6BFF).opacity(0.16))
+                        .blur(radius: 42)
+                        .padding(.horizontal, 34)
+                        .offset(y: 14)
+
+                    CardArtView(name: state.data.persona.fullName)
+                }
             }
             .buttonStyle(PlainButtonStyle())
         }

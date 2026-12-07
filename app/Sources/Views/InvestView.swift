@@ -61,9 +61,9 @@ struct InvestView: View {
                     .foregroundColor(.white.opacity(0.65))
 
                 HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    Text("12 840")
+                    Text("40 267")
                         .font(Typo.display(44))
-                    Text(",05 zł")
+                    Text(",25 zł")
                         .font(Typo.display(22))
                         .opacity(0.85)
                 }
@@ -171,7 +171,7 @@ struct InvestView: View {
                             Text(item.element.4)
                                 .font(Typo.label(14))
                                 .foregroundColor(palette.text)
-                            Text(String(format: "%@%.2f%%", item.element.5 >= 0 ? "+" : "", item.element.5))
+                            Text(percentText(item.element.5))
                                 .font(Typo.label(11))
                                 .foregroundColor(item.element.5 >= 0 ? palette.green : palette.red)
                         }
@@ -193,5 +193,10 @@ struct InvestView: View {
         Text("Ceny są fikcyjne i generowane lokalnie. Żadne zlecenie nie zostanie złożone.")
             .font(Typo.body(10))
             .foregroundColor(palette.text3)
+    }
+
+    private func percentText(_ value: Double) -> String {
+        String(format: "%@%.2f%%", value >= 0 ? "+" : "", value)
+            .replacingOccurrences(of: ".", with: ",")
     }
 }

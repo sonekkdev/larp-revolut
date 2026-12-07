@@ -59,7 +59,10 @@ enum Money {
         f.numberStyle = .decimal
         f.minimumFractionDigits = 2
         f.maximumFractionDigits = 2
-        return f.string(from: NSNumber(value: abs(value))) ?? String(format: "%.2f", abs(value))
+        let raw = f.string(from: NSNumber(value: abs(value))) ?? String(format: "%.2f", abs(value))
+        return raw
+            .replacingOccurrences(of: "\u{00A0}", with: " ")
+            .replacingOccurrences(of: "\u{202F}", with: " ")
     }
 
     static func format(_ value: Double, currency: String) -> String {

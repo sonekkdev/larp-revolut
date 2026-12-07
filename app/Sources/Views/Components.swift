@@ -1,5 +1,28 @@
 import SwiftUI
 
+struct FlagBadge: View {
+    let currency: String
+    var size: CGFloat = 18
+
+    var body: some View {
+        Image(flagAsset)
+            .resizable()
+            .scaledToFill()
+            .frame(width: size, height: size)
+            .clipShape(Circle())
+    }
+
+    private var flagAsset: String {
+        switch currency {
+        case "PLN": return "FlagPL"
+        case "EUR": return "FlagEU"
+        case "USD": return "FlagUS"
+        case "GBP": return "FlagGB"
+        default: return "FlagEU"
+        }
+    }
+}
+
 struct AvatarView: View {
     let initials: String
     var size: CGFloat = 36
@@ -28,6 +51,7 @@ struct GlassCircleBackground: View {
     var body: some View {
         ZStack {
             Circle().fill(.ultraThinMaterial)
+            Circle().fill(Color.white.opacity(0.05))
             Circle()
                 .strokeBorder(
                     LinearGradient(
@@ -44,6 +68,7 @@ struct GlassCircleBackground: View {
 extension View {
     func glassPill(strokeOpacity: Double = 0.18) -> some View {
         self
+            .background(Color.white.opacity(0.05), in: Capsule())
             .background(.ultraThinMaterial, in: Capsule())
             .overlay(
                 Capsule()
@@ -183,9 +208,8 @@ struct WalletCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Text(flagEmoji(for: wallet.currency))
-                    .font(.system(size: 16))
+            HStack(spacing: 7) {
+                FlagBadge(currency: wallet.currency, size: 18)
                 Text(wallet.currency)
                     .font(Typo.label(12))
                     .foregroundColor(palette.text2)

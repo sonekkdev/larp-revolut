@@ -117,7 +117,7 @@ struct CryptoView: View {
                             Text(item.element.2)
                                 .font(Typo.label(13))
                                 .foregroundColor(palette.text)
-                            Text(String(format: "%@%.2f%%", item.element.3 >= 0 ? "+" : "", item.element.3))
+                            Text(percentText(item.element.3))
                                 .font(Typo.label(10.5))
                                 .foregroundColor(item.element.3 >= 0 ? palette.green : palette.red)
                         }
@@ -141,5 +141,10 @@ struct CryptoView: View {
         Text("Fikcyjne salda. Bez kluczy, bez sieci.")
             .font(Typo.body(10))
             .foregroundColor(palette.text3)
+    }
+
+    private func percentText(_ value: Double) -> String {
+        String(format: "%@%.2f%%", value >= 0 ? "+" : "", value)
+            .replacingOccurrences(of: ".", with: ",")
     }
 }
