@@ -28,10 +28,10 @@ struct ProfileView: View {
                 .padding(.bottom, 30)
             }
         }
-        .alert("Demo build", isPresented: $showDemoAlert) {
+        .alert("Wersja demo", isPresented: $showDemoAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("This screen is part of the offline LARP build.")
+            Text("Ten ekran jest częścią wersji offline LARP.")
         }
     }
 
@@ -42,13 +42,14 @@ struct ProfileView: View {
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(palette.text)
                     .frame(width: 34, height: 34)
-                    .background(palette.surface, in: Circle())
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay(Circle().strokeBorder(palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06), lineWidth: 0.6))
             }
             .buttonStyle(PlainButtonStyle())
 
             Spacer()
 
-            Text("Profile")
+            Text("Profil")
                 .font(Typo.label(15))
                 .foregroundColor(palette.text)
 
@@ -74,7 +75,7 @@ struct ProfileView: View {
             HStack(spacing: 6) {
                 Image(systemName: "sparkles")
                     .font(.system(size: 10, weight: .semibold))
-                Text("\(state.data.persona.plan) plan")
+                Text("Plan \(state.data.persona.plan)")
                     .font(Typo.label(11))
             }
             .foregroundColor(palette.text)
@@ -87,11 +88,11 @@ struct ProfileView: View {
 
     private var stats: some View {
         HStack(spacing: 0) {
-            statColumn(String(state.data.wallets.count), "Accounts")
+            statColumn(String(state.data.wallets.count), "Konta")
             DividerLine(palette: palette).frame(height: 34)
-            statColumn("1", "Card")
+            statColumn("1", "Karta")
             DividerLine(palette: palette).frame(height: 34)
-            statColumn("2021", "Since")
+            statColumn("2021", "Od")
         }
         .padding(.vertical, 16)
         .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -111,15 +112,15 @@ struct ProfileView: View {
 
     private var settings: some View {
         VStack(spacing: 0) {
-            settingsRow("person.text.rectangle", "Personal details")
+            settingsRow("person.text.rectangle", "Dane osobowe")
             DividerLine(palette: palette).padding(.leading, 58)
-            settingsRow("creditcard", "Plans")
+            settingsRow("creditcard", "Plany")
             DividerLine(palette: palette).padding(.leading, 58)
-            settingsRow("lock.shield", "Security")
+            settingsRow("lock.shield", "Bezpieczeństwo")
             DividerLine(palette: palette).padding(.leading, 58)
-            settingsRow("bell", "Notifications")
+            settingsRow("bell", "Powiadomienia")
             DividerLine(palette: palette).padding(.leading, 58)
-            settingsRow("questionmark.circle", "Help")
+            settingsRow("questionmark.circle", "Pomoc")
         }
         .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
@@ -167,7 +168,7 @@ struct ProfileView: View {
                             .foregroundColor(palette.text)
                             .frame(width: 22)
 
-                        Text("LARP controls")
+                        Text("Sterowanie LARP")
                             .font(Typo.label(14))
                             .foregroundColor(palette.text)
 
@@ -194,7 +195,7 @@ struct ProfileView: View {
                             .foregroundColor(palette.red)
                             .frame(width: 22)
 
-                        Text("Reset demo data")
+                        Text("Resetuj dane demo")
                             .font(Typo.label(14))
                             .foregroundColor(palette.red)
 
@@ -211,10 +212,10 @@ struct ProfileView: View {
 
     private var version: some View {
         VStack(spacing: 3) {
-            Text("Revolut 10.146 · LARP build")
+            Text("Revolut 10.146 · wersja LARP")
                 .font(Typo.body(10))
                 .foregroundColor(palette.text3)
-            Text("Offline · no accounts · no network")
+            Text("Offline · bez kont · bez sieci")
                 .font(Typo.body(10))
                 .foregroundColor(palette.text3)
         }

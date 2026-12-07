@@ -11,10 +11,10 @@ enum Tab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .home: return "Home"
-        case .invest: return "Invest"
-        case .payments: return "Payments"
-        case .crypto: return "Crypto"
+        case .home: return "Główna"
+        case .invest: return "Inwestycje"
+        case .payments: return "Płatności"
+        case .crypto: return "Krypto"
         case .lifestyle: return "Lifestyle"
         }
     }

@@ -19,10 +19,10 @@ struct LifestyleView: View {
             .padding(.bottom, 28)
         }
         .background(palette.bg)
-        .alert("Demo experience", isPresented: $showDemoAlert) {
+        .alert("Demo atrakcja", isPresented: $showDemoAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Bookings and offers are part of the LARP build.")
+            Text("Rezerwacje i oferty są częścią wersji LARP.")
         }
     }
 
@@ -40,14 +40,14 @@ struct LifestyleView: View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {
                 tile(
-                    title: "Stays",
-                    subtitle: "Hotels & homes",
+                    title: "Noclegi",
+                    subtitle: "Hotele i apartamenty",
                     symbol: "bed.double.fill",
                     colors: [Color(hex: 0x164E63), Color(hex: 0x082F49)]
                 )
                 tile(
-                    title: "Flights",
-                    subtitle: "Search & book",
+                    title: "Loty",
+                    subtitle: "Szukaj i rezerwuj",
                     symbol: "airplane",
                     colors: [Color(hex: 0x3B2A7A), Color(hex: 0x1A1239)]
                 )
@@ -55,14 +55,14 @@ struct LifestyleView: View {
 
             HStack(spacing: 10) {
                 tile(
-                    title: "Experiences",
-                    subtitle: "Tours & tickets",
+                    title: "Atrakcje",
+                    subtitle: "Wycieczki i bilety",
                     symbol: "ticket.fill",
                     colors: [Color(hex: 0x7C2D12), Color(hex: 0x3B150A)]
                 )
                 tile(
                     title: "eSIM",
-                    subtitle: "Data abroad",
+                    subtitle: "Internet za granicą",
                     symbol: "simcard.fill",
                     colors: [Color(hex: 0x14532D), Color(hex: 0x052E16)]
                 )
@@ -106,16 +106,16 @@ struct LifestyleView: View {
 
     private var offers: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Offers")
+            Text("Oferty")
                 .font(Typo.headline(18))
                 .foregroundColor(palette.text)
 
             VStack(spacing: 0) {
-                offerRow("percent", "10% back on travel", "Until 31 Dec")
+                offerRow("percent", "10% zwrotu na podróże", "Do 31 gru")
                 DividerLine(palette: palette).padding(.leading, 60)
-                offerRow("gift", "RevPoints boost", "2x points this week")
+                offerRow("gift", "Bonus RevPoints", "2x punkty w tym tygodniu")
                 DividerLine(palette: palette).padding(.leading, 60)
-                offerRow("music.note", "Festival presale", "Members only")
+                offerRow("music.note", "Przedsprzedaż festiwalowa", "Tylko dla członków")
             }
             .background(palette.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
@@ -156,7 +156,7 @@ struct LifestyleView: View {
     }
 
     private var disclaimer: some View {
-        Text("No real bookings. Offers are fictional.")
+        Text("Bez prawdziwych rezerwacji. Oferty są fikcyjne.")
             .font(Typo.body(10))
             .foregroundColor(palette.text3)
     }

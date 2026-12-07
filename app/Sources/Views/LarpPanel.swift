@@ -65,7 +65,7 @@ struct LarpPanel: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Text("LARP Controls")
+            Text("Sterowanie LARP")
                 .font(Typo.headline(18))
                 .foregroundColor(palette.text)
             DemoChip()
@@ -75,7 +75,8 @@ struct LarpPanel: View {
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(palette.text2)
                     .frame(width: 28, height: 28)
-                    .background(palette.surface, in: Circle())
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay(Circle().strokeBorder(palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06), lineWidth: 0.6))
             }
             .buttonStyle(PlainButtonStyle())
         }
@@ -86,7 +87,7 @@ struct LarpPanel: View {
 
     private var balanceSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Balance")
+            Text("Saldo")
                 .font(Typo.label(12))
                 .foregroundColor(palette.text2)
 
@@ -111,15 +112,23 @@ struct LarpPanel: View {
             }
 
             HStack(spacing: 4) {
-                Text(Money.symbol(currency))
-                    .font(Typo.display(30))
-                    .foregroundColor(palette.text)
+                if currency != "PLN" {
+                    Text(Money.symbol(currency))
+                        .font(Typo.display(30))
+                        .foregroundColor(palette.text)
+                }
 
-                TextField("0.00", text: $amountText)
+                TextField("0,00", text: $amountText)
                     .font(Typo.display(30))
                     .keyboardType(.decimalPad)
                     .foregroundColor(palette.text)
                     .focused($amountFocused)
+
+                if currency == "PLN" {
+                    Text("zł")
+                        .font(Typo.display(24))
+                        .foregroundColor(palette.text2)
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
@@ -127,14 +136,14 @@ struct LarpPanel: View {
 
             HStack(spacing: 8) {
                 chip("+100") { bump(100) }
-                chip("+1K") { bump(1_000) }
-                chip("+10K") { bump(10_000) }
-                chip("Zero") { amountText = "0.00" }
+                chip("+1 tys.") { bump(1_000) }
+                chip("+10 tys.") { bump(10_000) }
+                chip("Zero") { amountText = "0,00" }
 
                 Spacer()
 
                 Button(action: apply) {
-                    Text(savedFlash ? "Saved" : "Apply")
+                    Text(savedFlash ? "Zapisano" : "Zastosuj")
                         .font(Typo.bold(12))
                         .foregroundColor(palette.inverse)
                         .padding(.horizontal, 16)
@@ -162,12 +171,12 @@ struct LarpPanel: View {
 
     private var personaSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Persona")
+            Text("Postać")
                 .font(Typo.label(12))
                 .foregroundColor(palette.text2)
 
             HStack {
-                TextField("Full name", text: $nameText)
+                TextField("Imię i nazwisko", text: $nameText)
                     .font(Typo.label(14))
                     .foregroundColor(palette.text)
                     .disableAutocorrection(true)
@@ -200,7 +209,7 @@ struct LarpPanel: View {
 
     private var optionsSection: some View {
         Toggle(isOn: $hideBalance) {
-            Text("Hide balance on home")
+            Text("Ukryj saldo na stronie głównej")
                 .font(Typo.label(13))
                 .foregroundColor(palette.text)
         }
@@ -214,12 +223,12 @@ struct LarpPanel: View {
 
     private var transactionsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Add transaction")
+            Text("Dodaj transakcję")
                 .font(Typo.label(12))
                 .foregroundColor(palette.text2)
 
             HStack(spacing: 8) {
-                TextField("Merchant", text: $merchant)
+                TextField("Sprzedawca", text: $merchant)
                     .font(Typo.label(13))
                     .foregroundColor(palette.text)
                     .disableAutocorrection(true)
@@ -227,7 +236,7 @@ struct LarpPanel: View {
                     .padding(.vertical, 9)
                     .background(palette.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
-                TextField("0.00", text: $txnAmount)
+                TextField("0,00", text: $txnAmount)
                     .font(Typo.label(13))
                     .keyboardType(.decimalPad)
                     .foregroundColor(palette.text)
@@ -239,14 +248,14 @@ struct LarpPanel: View {
 
             HStack(spacing: 10) {
                 Toggle(isOn: $txnIncoming) {
-                    Text("Incoming")
+                    Text("Wpływ")
                         .font(Typo.label(12))
                         .foregroundColor(palette.text2)
                 }
                 .toggleStyle(SwitchToggleStyle(tint: Brand.blue))
 
                 Button(action: addTransaction) {
-                    Text("Add")
+                    Text("Dodaj")
                         .font(Typo.bold(12))
                         .foregroundColor(palette.inverse)
                         .padding(.horizontal, 16)
@@ -294,13 +303,13 @@ struct LarpPanel: View {
                 syncFromState()
                 flashSaved()
             } label: {
-                Text("Reset demo data")
+                Text("Resetuj dane demo")
                     .font(Typo.label(13))
                     .foregroundColor(palette.red)
             }
             .buttonStyle(PlainButtonStyle())
 
-            Text("Offline build · no accounts, no network")
+            Text("Wersja offline · bez kont, bez sieci")
                 .font(Typo.body(10))
                 .foregroundColor(palette.text3)
         }
@@ -318,7 +327,7 @@ struct LarpPanel: View {
 
     private func syncAmount() {
         let balance = state.wallet(currency)?.balance ?? 0
-        amountText = String(format: "%.2f", balance)
+        amountText = String(format: "%.2f", balance).replacingOccurrences(of: ".", with: ",")
     }
 
     private func bump(_ value: Double) {
@@ -344,7 +353,7 @@ struct LarpPanel: View {
 
         state.addTransaction(
             merchant: merchant,
-            note: txnIncoming ? "Money received" : "Card payment",
+            note: txnIncoming ? "Otrzymane pieniądze" : "Płatność kartą",
             amount: txnIncoming ? value : -value,
             symbol: txnIncoming ? "arrow.down.left" : "creditcard.fill"
         )

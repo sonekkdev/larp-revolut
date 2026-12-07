@@ -48,10 +48,10 @@ struct HomeView: View {
             .buttonStyle(PlainButtonStyle())
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("Personal")
+                Text("Prywatne")
                     .font(Typo.label(15))
                     .foregroundColor(palette.text)
-                Text(state.data.persona.plan)
+                Text("Plan \(state.data.persona.plan)")
                     .font(Typo.body(11))
                     .foregroundColor(palette.text2)
             }
@@ -78,13 +78,13 @@ struct HomeView: View {
                 )
 
             Circle()
-                .fill(Color(hex: 0x2F6BFF).opacity(0.45))
+                .fill(Color(hex: 0x2F6BFF).opacity(0.32))
                 .frame(width: 260, height: 260)
                 .blur(radius: 70)
                 .offset(y: -120)
 
             VStack(spacing: 4) {
-                Text("Personal · \(state.primaryCurrency)")
+                Text("Prywatne · \(state.primaryCurrency)")
                     .font(Typo.body(13))
                     .foregroundColor(.white.opacity(0.62))
 
@@ -93,12 +93,12 @@ struct HomeView: View {
                     .onTapGesture(count: 3, perform: openLarp)
 
                 Button(action: openLarp) {
-                    Text("Accounts")
+                    Text("Konta")
                         .font(Typo.label(12.5))
                         .foregroundColor(.white)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 7)
-                        .background(Color.white.opacity(0.16), in: Capsule())
+                        .glassPill(strokeOpacity: 0.26)
                 }
                 .buttonStyle(PlainButtonStyle())
                 .padding(.top, 8)
@@ -106,10 +106,10 @@ struct HomeView: View {
             .padding(.bottom, 96)
 
             HStack(spacing: 0) {
-                heroAction("plus", "Add money", openLarp)
-                heroAction("arrow.left.arrow.right", "Move", openLarp)
+                heroAction("plus", "Doładuj", openLarp)
+                heroAction("arrow.left.arrow.right", "Przenieś", openLarp)
                 heroAction("info.circle", "Info", openLarp)
-                heroAction("ellipsis", "More", openProfile)
+                heroAction("ellipsis", "Więcej", openProfile)
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 18)
@@ -123,7 +123,7 @@ struct HomeView: View {
         case "USD": return [Color(hex: 0x0C3B2E), Color(hex: 0x03100C)]
         case "EUR": return [Color(hex: 0x2A1650), Color(hex: 0x080411)]
         case "PLN": return [Color(hex: 0x3B1616), Color(hex: 0x100505)]
-        default: return [Color(hex: 0x102A5C), Color(hex: 0x04070F)]
+        default: return [Color(hex: 0x0B1E42), Color(hex: 0x03060D)]
         }
     }
 
@@ -149,8 +149,8 @@ struct HomeView: View {
     }
 
     private var balanceParts: (String, String) {
-        let text = Money.format(state.total, currency: state.primaryCurrency)
-        guard let dot = text.lastIndex(of: ".") else { return (text, "") }
+        let text = Money.format(state.primary.balance, currency: state.primaryCurrency)
+        guard let dot = text.lastIndex(of: ",") else { return (text, "") }
         return (String(text[..<dot]), String(text[dot...]))
     }
 
@@ -158,7 +158,7 @@ struct HomeView: View {
         Button(action: action) {
             VStack(spacing: 8) {
                 ZStack {
-                    Circle().fill(Color.white.opacity(0.14))
+                    GlassCircleBackground(strokeOpacity: 0.26)
                     Image(systemName: symbol)
                         .font(.system(size: 19, weight: .semibold))
                         .foregroundColor(.white)
@@ -180,7 +180,7 @@ struct HomeView: View {
 
     private var accountsBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "Accounts", palette: palette, actionTitle: "See all", action: openLarp)
+            SectionHeader(title: "Konta", palette: palette, actionTitle: "Wszystkie", action: openLarp)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
@@ -196,7 +196,7 @@ struct HomeView: View {
                             Image(systemName: "plus")
                                 .font(.system(size: 18, weight: .semibold))
                                 .foregroundColor(palette.text2)
-                            Text("Add account")
+                            Text("Dodaj konto")
                                 .font(Typo.label(11))
                                 .foregroundColor(palette.text2)
                         }
@@ -218,9 +218,9 @@ struct HomeView: View {
     private var cardsBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(
-                title: "Cards",
+                title: "Karty",
                 palette: palette,
-                actionTitle: "Manage",
+                actionTitle: "Zarządzaj",
                 action: { showCard = true }
             )
 
@@ -236,9 +236,9 @@ struct HomeView: View {
     private var transactionsBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(
-                title: "Transactions",
+                title: "Transakcje",
                 palette: palette,
-                actionTitle: "See all",
+                actionTitle: "Wszystkie",
                 action: { showAllTransactions = true }
             )
 
@@ -261,7 +261,7 @@ struct HomeView: View {
                 DividerLine(palette: palette)
 
                 Button(action: { showAllTransactions = true }) {
-                    Text("See all")
+                    Text("Wszystkie")
                         .font(Typo.label(13))
                         .foregroundColor(palette.text)
                         .frame(maxWidth: .infinity)

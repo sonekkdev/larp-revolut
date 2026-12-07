@@ -7,10 +7,10 @@ struct CryptoView: View {
     private var palette: Palette { Palette(scheme: scheme) }
 
     private let coins: [(String, String, String, Double, [Double])] = [
-        ("BTC", "Bitcoin", "£52,410.20", 2.14, [20, 24, 22, 27, 25, 30, 28, 33, 31, 36, 40, 38, 43]),
-        ("ETH", "Ethereum", "£2,840.05", 1.02, [30, 28, 31, 29, 34, 32, 36, 35, 39, 37, 41, 44, 42]),
-        ("SOL", "Solana", "£142.80", -0.74, [28, 32, 30, 27, 29, 25, 27, 24, 26, 23, 25, 22, 24]),
-        ("XRP", "XRP", "£0.52", 0.36, [12, 13, 12, 14, 13, 15, 14, 16, 15, 17, 16, 18, 17])
+        ("BTC", "Bitcoin", "268 450,20 zł", 2.14, [20, 24, 22, 27, 25, 30, 28, 33, 31, 36, 40, 38, 43]),
+        ("ETH", "Ethereum", "14 320,80 zł", 1.02, [30, 28, 31, 29, 34, 32, 36, 35, 39, 37, 41, 44, 42]),
+        ("SOL", "Solana", "740,50 zł", -0.74, [28, 32, 30, 27, 29, 25, 27, 24, 26, 23, 25, 22, 24]),
+        ("XRP", "XRP", "2,68 zł", 0.36, [12, 13, 12, 14, 13, 15, 14, 16, 15, 17, 16, 18, 17])
     ]
 
     var body: some View {
@@ -26,16 +26,16 @@ struct CryptoView: View {
             .padding(.bottom, 28)
         }
         .background(palette.bg)
-        .alert("Demo market", isPresented: $showDemoAlert) {
+        .alert("Demo rynek", isPresented: $showDemoAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Prices are generated locally for the LARP build.")
+            Text("Ceny są generowane lokalnie na potrzeby wersji LARP.")
         }
     }
 
     private var header: some View {
         HStack {
-            Text("Crypto")
+            Text("Krypto")
                 .font(Typo.headline(30))
                 .foregroundColor(palette.text)
             DemoChip()
@@ -45,14 +45,14 @@ struct CryptoView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Portfolio")
+            Text("Portfel")
                 .font(Typo.body(12))
                 .foregroundColor(.white.opacity(0.65))
 
             HStack(alignment: .firstTextBaseline, spacing: 1) {
-                Text("£2,940")
+                Text("15 120")
                     .font(Typo.display(40))
-                Text(".62")
+                Text(",40 zł")
                     .font(Typo.display(20))
                     .opacity(0.85)
             }
@@ -61,7 +61,7 @@ struct CryptoView: View {
             HStack(spacing: 6) {
                 Image(systemName: "arrow.up.right")
                     .font(.system(size: 9, weight: .bold))
-                Text("+£61.20 (2.13%) today")
+                Text("+312,60 zł (2,13%) dziś")
                     .font(Typo.label(11))
             }
             .foregroundColor(palette.green)
@@ -138,7 +138,7 @@ struct CryptoView: View {
     }
 
     private var disclaimer: some View {
-        Text("Fictional balances. No wallet keys, no network.")
+        Text("Fikcyjne salda. Bez kluczy, bez sieci.")
             .font(Typo.body(10))
             .foregroundColor(palette.text3)
     }

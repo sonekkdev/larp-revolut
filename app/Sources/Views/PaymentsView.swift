@@ -10,13 +10,13 @@ struct PaymentsView: View {
     private var palette: Palette { Palette(scheme: scheme) }
 
     private let people: [(String, String)] = [
-        ("JM", "Jason"), ("SK", "Sara"), ("LT", "Liam"), ("NP", "Nina"), ("RD", "Ravi")
+        ("JK", "Jakub"), ("SK", "Sara"), ("MK", "Michał"), ("NP", "Nina"), ("RW", "Rafał")
     ]
 
     private let scheduled: [(String, String, String)] = [
-        ("house.fill", "Rent", "£1,250.00 · 1st"),
-        ("bolt.fill", "Electricity", "£86.40 · 4th"),
-        ("play.rectangle.fill", "Netflix", "£10.99 · 12th")
+        ("house.fill", "Czynsz", "1 250,00 zł · 1."),
+        ("bolt.fill", "Prąd", "86,40 zł · 4."),
+        ("play.rectangle.fill", "Netflix", "10,99 zł · 12.")
     ]
 
     var body: some View {
@@ -36,16 +36,16 @@ struct PaymentsView: View {
         .sheet(isPresented: $showSend) {
             SendSheet()
         }
-        .alert("Request sent", isPresented: $showRequestAlert) {
+        .alert("Wysłano prośbę", isPresented: $showRequestAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Demo only — nothing leaves this device.")
+            Text("Tylko demo — nic nie opuszcza urządzenia.")
         }
     }
 
     private var header: some View {
         HStack {
-            Text("Payments")
+            Text("Płatności")
                 .font(Typo.headline(30))
                 .foregroundColor(palette.text)
             DemoChip()
@@ -61,7 +61,7 @@ struct PaymentsView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "arrow.up.right")
                         .font(.system(size: 13, weight: .bold))
-                    Text("Send")
+                    Text("Wyślij")
                         .font(Typo.bold(14))
                 }
                 .foregroundColor(palette.inverse)
@@ -77,13 +77,13 @@ struct PaymentsView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "arrow.down.left")
                         .font(.system(size: 13, weight: .bold))
-                    Text("Request")
+                    Text("Poproś")
                         .font(Typo.bold(14))
                 }
                 .foregroundColor(palette.text)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 15)
-                .background(palette.surface, in: Capsule())
+                .glassPill()
             }
             .buttonStyle(PlainButtonStyle())
         }
@@ -91,7 +91,7 @@ struct PaymentsView: View {
 
     private var peopleBlock: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Send again")
+            Text("Wyślij ponownie")
                 .font(Typo.headline(18))
                 .foregroundColor(palette.text)
 
@@ -118,7 +118,7 @@ struct PaymentsView: View {
 
     private var scheduledBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Scheduled")
+            Text("Zaplanowane")
                 .font(Typo.headline(18))
                 .foregroundColor(palette.text)
 
@@ -163,7 +163,7 @@ struct PaymentsView: View {
 
     private var recentBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Recent")
+            Text("Ostatnie")
                 .font(Typo.headline(18))
                 .foregroundColor(palette.text)
 

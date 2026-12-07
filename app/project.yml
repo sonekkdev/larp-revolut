@@ -38,7 +38,8 @@ targets:
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        CFBundleDevelopmentRegion: en
+        CFBundleDevelopmentRegion: pl
+        CFBundleLocalizations: [pl]
         LSRequiresIPhoneOS: true
         LSApplicationCategoryType: public.app-category.finance
         ITSAppUsesNonExemptEncryption: false

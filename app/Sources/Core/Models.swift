@@ -49,13 +49,13 @@ struct LarpData: Codable {
 enum Money {
     static let symbols: [String: String] = ["GBP": "£", "USD": "$", "EUR": "€", "PLN": "zł"]
     static let rates: [String: Double] = ["GBP": 1.0, "USD": 1.27, "EUR": 1.17, "PLN": 5.05]
-    static let currencies = ["GBP", "USD", "EUR", "PLN"]
+    static let currencies = ["PLN", "EUR", "USD", "GBP"]
 
     static func symbol(_ code: String) -> String { symbols[code] ?? code }
 
     static func number(_ value: Double) -> String {
         let f = NumberFormatter()
-        f.locale = Locale(identifier: "en_GB")
+        f.locale = Locale(identifier: "pl_PL")
         f.numberStyle = .decimal
         f.minimumFractionDigits = 2
         f.maximumFractionDigits = 2
@@ -64,10 +64,11 @@ enum Money {
 
     static func format(_ value: Double, currency: String) -> String {
         let sign = value < 0 ? "-" : ""
+        let body = number(value)
         if currency == "PLN" {
-            return "\(sign)\(number(value)) zł"
+            return "\(sign)\(body) zł"
         }
-        return "\(sign)\(symbol(currency))\(number(value))"
+        return "\(sign)\(body) \(currency)"
     }
 
     static func formatSigned(_ value: Double, currency: String) -> String {
@@ -84,7 +85,7 @@ enum Money {
 // MARK: - State
 
 final class LarpState: ObservableObject {
-    static let storageKey = "com.larp.revolut.state.v1"
+    static let storageKey = "com.larp.revolut.state.v2"
 
     @Published var data: LarpData {
         didSet { Self.persist(data) }
@@ -99,7 +100,7 @@ final class LarpState: ObservableObject {
     }
 
     var primary: Wallet {
-        data.wallets.first ?? Wallet(name: "Main", currency: "GBP", balance: 0)
+        data.wallets.first ?? Wallet(name: "Główne", currency: "PLN", balance: 0)
     }
 
     var primaryCurrency: String { primary.currency }
@@ -139,7 +140,7 @@ final class LarpState: ObservableObject {
         data.wallets[0].balance = max(0, data.wallets[0].balance - amount)
         addTransaction(
             merchant: recipient,
-            note: "Transfer sent",
+            note: "Przelew wysłany",
             amount: -amount,
             symbol: "paperplane.fill"
         )
@@ -147,12 +148,15 @@ final class LarpState: ObservableObject {
 
     func updatePersona(name: String, plan: String) {
         let cleaned = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let safe = cleaned.isEmpty ? "Alex Morgan" : cleaned
+        let safe = cleaned.isEmpty ? "Aleksander Nowak" : cleaned
         let parts = safe.split(separator: " ")
         data.persona.firstName = parts.isEmpty ? safe : String(parts[0])
         data.persona.lastName = parts.count > 1 ? parts.dropFirst().joined(separator: " ") : ""
         data.persona.plan = plan
-        data.persona.handle = "@" + safe.replacingOccurrences(of: " ", with: "").lowercased()
+        data.persona.handle = "@" + safe
+            .replacingOccurrences(of: " ", with: "")
+            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "pl_PL"))
+            .lowercased()
     }
 
     func reset() {
@@ -179,29 +183,29 @@ extension LarpData {
         func hours(_ value: Double) -> Date { now.addingTimeInterval(-value * 3_600) }
 
         let persona = Persona(
-            firstName: "Alex",
-            lastName: "Morgan",
-            handle: "@alexmorgan",
+            firstName: "Aleksander",
+            lastName: "Nowak",
+            handle: "@aleksandern",
             plan: "Metal"
         )
 
         let wallets = [
-            Wallet(name: "Main", currency: "GBP", balance: 8_420.50),
-            Wallet(name: "US Dollar", currency: "USD", balance: 1_250.00),
-            Wallet(name: "Euro", currency: "EUR", balance: 640.20)
+            Wallet(name: "Główne", currency: "PLN", balance: 8_420.50),
+            Wallet(name: "Euro", currency: "EUR", balance: 640.20),
+            Wallet(name: "Dolar", currency: "USD", balance: 1_250.00)
         ]
 
         let transactions = [
-            Txn(merchant: "Tesco", note: "Groceries", amount: -24.60, date: hours(2), symbol: "cart.fill"),
-            Txn(merchant: "Netflix", note: "Subscription", amount: -10.99, date: hours(6), symbol: "play.rectangle.fill"),
-            Txn(merchant: "Salary", note: "Monthly payout", amount: 4_250.00, date: days(1), symbol: "building.columns.fill"),
+            Txn(merchant: "Biedronka", note: "Zakupy", amount: -24.60, date: hours(2), symbol: "cart.fill"),
+            Txn(merchant: "Netflix", note: "Subskrypcja", amount: -10.99, date: hours(6), symbol: "play.rectangle.fill"),
+            Txn(merchant: "Wypłata", note: "Wynagrodzenie", amount: 4_250.00, date: days(1), symbol: "building.columns.fill"),
             Txn(merchant: "Uber", note: "Transport", amount: -13.40, date: days(1), symbol: "car.fill"),
-            Txn(merchant: "Pret A Manger", note: "Lunch", amount: -8.25, date: days(1), symbol: "cup.and.saucer.fill"),
+            Txn(merchant: "Żabka", note: "Lunch", amount: -8.25, date: days(1), symbol: "cup.and.saucer.fill"),
             Txn(merchant: "Apple", note: "iCloud+", amount: -2.99, date: days(2), symbol: "bag.fill"),
-            Txn(merchant: "Deliveroo", note: "Dinner", amount: -21.80, date: days(2), symbol: "fork.knife"),
-            Txn(merchant: "Amazon", note: "Shopping", amount: -32.49, date: days(3), symbol: "shippingbox.fill"),
-            Txn(merchant: "Spotify", note: "Subscription", amount: -11.99, date: days(3), symbol: "music.note"),
-            Txn(merchant: "Transport for London", note: "Travel", amount: -2.80, date: days(4), symbol: "tram.fill")
+            Txn(merchant: "Pyszne.pl", note: "Kolacja", amount: -21.80, date: days(2), symbol: "fork.knife"),
+            Txn(merchant: "Allegro", note: "Zakupy", amount: -32.49, date: days(3), symbol: "shippingbox.fill"),
+            Txn(merchant: "Spotify", note: "Subskrypcja", amount: -11.99, date: days(3), symbol: "music.note"),
+            Txn(merchant: "PKP Intercity", note: "Podróż", amount: -2.80, date: days(4), symbol: "tram.fill")
         ]
 
         return LarpData(persona: persona, wallets: wallets, transactions: transactions, hideBalance: false)

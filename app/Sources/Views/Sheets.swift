@@ -18,7 +18,7 @@ struct TransactionDetailView: View {
                 .padding(.bottom, 14)
 
             HStack {
-                Text("Transaction")
+                Text("Transakcja")
                     .font(Typo.headline(18))
                     .foregroundColor(palette.text)
                 Spacer()
@@ -52,19 +52,19 @@ struct TransactionDetailView: View {
             .padding(.top, 22)
 
             VStack(spacing: 0) {
-                detailRow("Status", "Completed", valueColor: palette.green)
+                detailRow("Status", "Zakończona", valueColor: palette.green)
                 DividerLine(palette: palette)
-                detailRow("Category", txn.note, valueColor: palette.text)
+                detailRow("Kategoria", txn.note, valueColor: palette.text)
                 DividerLine(palette: palette)
-                detailRow("Account", "Personal · \(currency)", valueColor: palette.text)
+                detailRow("Konto", "Prywatne · \(currency)", valueColor: palette.text)
                 DividerLine(palette: palette)
-                detailRow("Reference", String(txn.id.uuidString.prefix(8)).uppercased(), valueColor: palette.text)
+                detailRow("Numer referencyjny", String(txn.id.uuidString.prefix(8)).uppercased(), valueColor: palette.text)
             }
             .background(palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .padding(.horizontal, 20)
             .padding(.top, 26)
 
-            Text("Demo data · LARP build")
+            Text("Dane demo · wersja LARP")
                 .font(Typo.body(10))
                 .foregroundColor(palette.text3)
                 .padding(.top, 16)
@@ -76,6 +76,7 @@ struct TransactionDetailView: View {
 
     private var dateText: String {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "pl_PL")
         formatter.dateFormat = "d MMM yyyy, HH:mm"
         return formatter.string(from: txn.date)
     }
@@ -102,7 +103,8 @@ struct TransactionDetailView: View {
                 .font(.system(size: 12, weight: .bold))
                 .foregroundColor(palette.text2)
                 .frame(width: 30, height: 30)
-                .background(palette.surface, in: Circle())
+                .background(.ultraThinMaterial, in: Circle())
+                .overlay(Circle().strokeBorder(palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06), lineWidth: 0.6))
         }
         .buttonStyle(PlainButtonStyle())
     }
@@ -124,7 +126,7 @@ struct AllTransactionsView: View {
                 .padding(.bottom, 14)
 
             HStack {
-                Text("Transactions")
+                Text("Transakcje")
                     .font(Typo.headline(20))
                     .foregroundColor(palette.text)
                 Spacer()
@@ -135,7 +137,8 @@ struct AllTransactionsView: View {
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(palette.text2)
                         .frame(width: 30, height: 30)
-                        .background(palette.surface, in: Circle())
+                        .background(.ultraThinMaterial, in: Circle())
+                        .overlay(Circle().strokeBorder(palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06), lineWidth: 0.6))
                 }
                 .buttonStyle(PlainButtonStyle())
             }
@@ -186,7 +189,7 @@ struct CardSheet: View {
                 .padding(.bottom, 14)
 
             HStack {
-                Text("Card")
+                Text("Karta")
                     .font(Typo.headline(20))
                     .foregroundColor(palette.text)
                 Spacer()
@@ -197,7 +200,8 @@ struct CardSheet: View {
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(palette.text2)
                         .frame(width: 30, height: 30)
-                        .background(palette.surface, in: Circle())
+                        .background(.ultraThinMaterial, in: Circle())
+                        .overlay(Circle().strokeBorder(palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06), lineWidth: 0.6))
                 }
                 .buttonStyle(PlainButtonStyle())
             }
@@ -213,7 +217,7 @@ struct CardSheet: View {
                             HStack(spacing: 10) {
                                 Image(systemName: "snowflake")
                                     .foregroundColor(palette.text)
-                                Text("Freeze card")
+                                Text("Zablokuj kartę")
                                     .font(Typo.label(14))
                                     .foregroundColor(palette.text)
                             }
@@ -232,7 +236,7 @@ struct CardSheet: View {
                     }
                     .background(palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
-                    Text("Demo card · no real card details")
+                    Text("Karta demo · bez prawdziwych danych")
                         .font(Typo.body(10))
                         .foregroundColor(palette.text3)
                 }
@@ -241,10 +245,10 @@ struct CardSheet: View {
             }
         }
         .background(palette.bg.ignoresSafeArea())
-        .alert("Demo card", isPresented: $showAlert) {
+        .alert("Karta demo", isPresented: $showAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Card details are not available in the LARP build.")
+            Text("Dane karty nie są dostępne w wersji LARP.")
         }
     }
 
@@ -270,9 +274,9 @@ struct CardSheet: View {
 
     private func title(for symbol: String) -> String {
         switch symbol {
-        case "eye": return "Card details"
-        case "wallet.pass": return "Add to Apple Wallet"
-        default: return "Card settings"
+        case "eye": return "Dane karty"
+        case "wallet.pass": return "Dodaj do Apple Wallet"
+        default: return "Ustawienia karty"
         }
     }
 }
@@ -298,7 +302,7 @@ struct SendSheet: View {
                 .padding(.bottom, 14)
 
             HStack {
-                Text("Send money")
+                Text("Wyślij pieniądze")
                     .font(Typo.headline(20))
                     .foregroundColor(palette.text)
                 Spacer()
@@ -309,23 +313,24 @@ struct SendSheet: View {
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(palette.text2)
                         .frame(width: 30, height: 30)
-                        .background(palette.surface, in: Circle())
+                        .background(.ultraThinMaterial, in: Circle())
+                        .overlay(Circle().strokeBorder(palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06), lineWidth: 0.6))
                 }
                 .buttonStyle(PlainButtonStyle())
             }
             .padding(.horizontal, 20)
 
             VStack(spacing: 16) {
-                field(title: "Recipient", placeholder: "Name or @handle", text: $recipient)
-                field(title: "Amount", placeholder: "0.00", text: $amount, numeric: true)
+                field(title: "Odbiorca", placeholder: "Imię lub @nazwa", text: $recipient)
+                field(title: "Kwota", placeholder: "0.00", text: $amount, numeric: true)
 
-                Text("Available \(Money.format(state.primary.balance, currency: state.primaryCurrency))")
+                Text("Dostępne \(Money.format(state.primary.balance, currency: state.primaryCurrency))")
                     .font(Typo.body(11))
                     .foregroundColor(palette.text2)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Button(action: send) {
-                    Text(sent ? "Sent" : "Send")
+                    Text(sent ? "Wysłano" : "Wyślij")
                         .font(Typo.bold(15))
                         .foregroundColor(palette.inverse)
                         .frame(maxWidth: .infinity)
@@ -335,7 +340,7 @@ struct SendSheet: View {
                 .buttonStyle(PlainButtonStyle())
                 .padding(.top, 4)
 
-                Text("Local demo transfer · balance is adjusted only on this device")
+                Text("Przelew lokalny · saldo zmienia się tylko na tym urządzeniu")
                     .font(Typo.body(10))
                     .foregroundColor(palette.text3)
                     .multilineTextAlignment(.center)
@@ -346,10 +351,10 @@ struct SendSheet: View {
             Spacer(minLength: 20)
         }
         .background(palette.bg.ignoresSafeArea())
-        .alert("Enter an amount", isPresented: $showError) {
+        .alert("Podaj kwotę", isPresented: $showError) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Recipient and a positive amount are required.")
+            Text("Podaj odbiorcę i dodatnią kwotę.")
         }
     }
 

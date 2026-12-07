@@ -22,6 +22,43 @@ struct AvatarView: View {
     }
 }
 
+struct GlassCircleBackground: View {
+    var strokeOpacity: Double = 0.20
+
+    var body: some View {
+        ZStack {
+            Circle().fill(.ultraThinMaterial)
+            Circle()
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(strokeOpacity), Color.white.opacity(0.04)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.6
+                )
+        }
+    }
+}
+
+extension View {
+    func glassPill(strokeOpacity: Double = 0.18) -> some View {
+        self
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay(
+                Capsule()
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [Color.white.opacity(strokeOpacity), Color.white.opacity(0.04)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.6
+                    )
+            )
+    }
+}
+
 struct CircleIcon: View {
     let symbol: String
     var size: CGFloat = 36
@@ -31,7 +68,12 @@ struct CircleIcon: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Circle().fill(palette.surface)
+                Circle().fill(.ultraThinMaterial)
+                Circle()
+                    .strokeBorder(
+                        palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06),
+                        lineWidth: 0.6
+                    )
                 Image(systemName: symbol)
                     .font(.system(size: size * 0.4, weight: .semibold))
                     .foregroundColor(palette.text)
@@ -319,5 +361,29 @@ struct Grabber: View {
         Capsule()
             .fill(palette.text3.opacity(0.45))
             .frame(width: 36, height: 5)
+    }
+}
+
+struct GlassCloseButton: View {
+    let palette: Palette
+    var size: CGFloat = 30
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle().fill(.ultraThinMaterial)
+                Circle()
+                    .strokeBorder(
+                        palette.isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.06),
+                        lineWidth: 0.6
+                    )
+                Image(systemName: "xmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundColor(palette.text2)
+            }
+            .frame(width: size, height: size)
+        }
+        .buttonStyle(PlainButtonStyle())
     }
 }

@@ -14,10 +14,10 @@ struct InvestView: View {
     ]
 
     private let holdings: [(String, String, String, Color, String, Double)] = [
-        ("AAPL", "Apple", "12 shares", Color(hex: 0x1C1C1E), "£2,412.90", 1.24),
-        ("TSLA", "Tesla", "8 shares", Color(hex: 0xE82127), "£1,880.40", -0.86),
-        ("VUSA", "Vanguard S&P 500", "24 shares", Color(hex: 0x8B1E3F), "£2,120.15", 0.62),
-        ("NVDA", "Nvidia", "4 shares", Color(hex: 0x76B900), "£1,640.00", 3.18)
+        ("AAPL", "Apple", "12 akcji", Color(hex: 0x1C1C1E), "12 064,50 zł", 1.24),
+        ("TSLA", "Tesla", "8 akcji", Color(hex: 0xE82127), "9 402,00 zł", -0.86),
+        ("VUSA", "Vanguard S&P 500", "24 akcje", Color(hex: 0x8B1E3F), "10 600,75 zł", 0.62),
+        ("NVDA", "Nvidia", "4 akcje", Color(hex: 0x76B900), "8 200,00 zł", 3.18)
     ]
 
     var body: some View {
@@ -33,16 +33,16 @@ struct InvestView: View {
             .padding(.bottom, 28)
         }
         .background(palette.bg)
-        .alert("Demo portfolio", isPresented: $showDemoAlert) {
+        .alert("Demo portfel", isPresented: $showDemoAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Trading is disabled in the LARP build. Prices are fictional.")
+            Text("Handel jest wyłączony w wersji LARP. Ceny są fikcyjne.")
         }
     }
 
     private var header: some View {
         HStack(alignment: .center) {
-            Text("Invest")
+            Text("Inwestycje")
                 .font(Typo.headline(30))
                 .foregroundColor(palette.text)
             DemoChip()
@@ -56,14 +56,14 @@ struct InvestView: View {
     private var hero: some View {
         VStack(spacing: 14) {
             VStack(spacing: 4) {
-                Text("Capital at risk")
+                Text("Kapitał zagrożony")
                     .font(Typo.body(12))
                     .foregroundColor(.white.opacity(0.65))
 
                 HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    Text("£12,840")
+                    Text("12 840")
                         .font(Typo.display(44))
-                    Text(".05")
+                    Text(",05 zł")
                         .font(Typo.display(22))
                         .opacity(0.85)
                 }
@@ -71,7 +71,7 @@ struct InvestView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
 
-                TrendChip(text: "+2.52% today", positive: true, palette: Palette(scheme: .dark))
+                TrendChip(text: "+2,52% dziś", positive: true, palette: Palette(scheme: .dark))
             }
             .padding(.top, 20)
 
@@ -80,7 +80,7 @@ struct InvestView: View {
                 .padding(.horizontal, 18)
 
             HStack(spacing: 6) {
-                ForEach(Array(["1D", "1W", "1M", "1Y", "All"].enumerated()), id: \.offset) { item in
+                ForEach(Array(["1D", "1T", "1M", "1R", "Wsz"].enumerated()), id: \.offset) { item in
                     Button {
                         range = item.offset
                     } label: {
@@ -96,10 +96,10 @@ struct InvestView: View {
             }
 
             HStack(spacing: 0) {
-                action("arrow.up.right", "Trade")
-                action("plus", "Add money")
-                action("arrow.down", "Withdraw")
-                action("ellipsis", "More")
+                action("arrow.up.right", "Handluj")
+                action("plus", "Doładuj")
+                action("arrow.down", "Wypłać")
+                action("ellipsis", "Więcej")
             }
             .padding(.top, 2)
         }
@@ -123,7 +123,7 @@ struct InvestView: View {
         } label: {
             VStack(spacing: 7) {
                 ZStack {
-                    Circle().fill(Color.white.opacity(0.12))
+                    GlassCircleBackground(strokeOpacity: 0.24)
                     Image(systemName: symbol)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(.white)
@@ -141,7 +141,7 @@ struct InvestView: View {
 
     private var holdingsBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Your holdings")
+            Text("Twoje pozycje")
                 .font(Typo.headline(18))
                 .foregroundColor(palette.text)
 
@@ -190,7 +190,7 @@ struct InvestView: View {
     }
 
     private var disclaimer: some View {
-        Text("Prices are fictional and generated locally. No order will be placed.")
+        Text("Ceny są fikcyjne i generowane lokalnie. Żadne zlecenie nie zostanie złożone.")
             .font(Typo.body(10))
             .foregroundColor(palette.text3)
     }
