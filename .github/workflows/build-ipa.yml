@@ -49,3 +49,44 @@ jobs:
           name: Revolut-LARP
           path: Revolut-LARP.ipa
           retention-days: 30
+
+      - name: Build for simulator
+        working-directory: app
+        run: |
+          xcodebuild \
+            -project LarpRevolut.xcodeproj \
+            -scheme Revolut \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath sim \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Screenshot
+        working-directory: app
+        run: |
+          set -euo pipefail
+          UDID=$(python3 -c 'import json,subprocess; d=json.loads(subprocess.check_output(["xcrun","simctl","list","devices","available","-j"])); print(next(x["udid"] for v in d["devices"].values() for x in v if x["name"].startswith("iPhone")))')
+          echo "simulator: $UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl install "$UDID" sim/Build/Products/Debug-iphonesimulator/Revolut.app
+          xcrun simctl launch "$UDID" com.larp.revolut
+          sleep 8
+          xcrun simctl io "$UDID" screenshot ../home.png
+          xcrun simctl terminate "$UDID" com.larp.revolut || true
+          xcrun simctl launch "$UDID" com.larp.revolut -LarpShowPanel
+          sleep 5
+          xcrun simctl io "$UDID" screenshot ../panel.png
+          ls -lh ../home.png ../panel.png
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            home.png
+            panel.png
+          retention-days: 30

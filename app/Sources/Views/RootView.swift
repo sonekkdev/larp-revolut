@@ -42,9 +42,18 @@ enum Tab: String, CaseIterable, Identifiable {
 
 struct RootView: View {
     @Environment(\.colorScheme) private var scheme
-    @State private var tab: Tab = .home
-    @State private var showLarp = false
+    @State private var tab: Tab = RootView.launchTab
+    @State private var showLarp = ProcessInfo.processInfo.arguments.contains("-LarpShowPanel")
     @State private var showProfile = false
+
+    private static var launchTab: Tab {
+        let args = ProcessInfo.processInfo.arguments
+        if let index = args.firstIndex(of: "-LarpTab"), index + 1 < args.count,
+           let value = Tab(rawValue: args[index + 1]) {
+            return value
+        }
+        return .home
+    }
 
     private var palette: Palette { Palette(scheme: scheme) }
 
