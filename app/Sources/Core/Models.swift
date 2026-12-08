@@ -153,17 +153,18 @@ final class LarpState: ObservableObject {
         )
     }
 
-    func updatePersona(name: String, plan: String) {
-        let cleaned = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let safe = cleaned.isEmpty ? "Aleksander Nowak" : cleaned
-        let parts = safe.split(separator: " ")
-        data.persona.firstName = parts.isEmpty ? safe : String(parts[0])
-        data.persona.lastName = parts.count > 1 ? parts.dropFirst().joined(separator: " ") : ""
+    func updatePersona(firstName: String, lastName: String, plan: String) {
+        let first = firstName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let last = lastName.trimmingCharacters(in: .whitespacesAndNewlines)
+        data.persona.firstName = first.isEmpty ? "Aleksander" : first
+        data.persona.lastName = last.isEmpty ? "Nowak" : last
         data.persona.plan = plan
-        data.persona.handle = "@" + safe
+
+        let handleBase = (data.persona.firstName + data.persona.lastName)
             .replacingOccurrences(of: " ", with: "")
             .folding(options: .diacriticInsensitive, locale: Locale(identifier: "pl_PL"))
             .lowercased()
+        data.persona.handle = "@" + handleBase
     }
 
     func reset() {

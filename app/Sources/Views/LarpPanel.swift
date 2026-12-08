@@ -8,7 +8,8 @@ struct LarpPanel: View {
 
     @State private var currency = "GBP"
     @State private var amountText = ""
-    @State private var nameText = ""
+    @State private var firstNameText = ""
+    @State private var lastNameText = ""
     @State private var plan = "Metal"
     @State private var hideBalance = false
 
@@ -175,11 +176,17 @@ struct LarpPanel: View {
                 .font(Typo.label(12))
                 .foregroundColor(palette.text2)
 
+            HStack(spacing: 8) {
+                nameField("Imię", text: $firstNameText)
+                nameField("Nazwisko", text: $lastNameText)
+            }
+
             HStack {
-                TextField("Imię i nazwisko", text: $nameText)
-                    .font(Typo.label(14))
-                    .foregroundColor(palette.text)
-                    .disableAutocorrection(true)
+                Text("Plan")
+                    .font(Typo.body(11))
+                    .foregroundColor(palette.text2)
+
+                Spacer()
 
                 Menu {
                     ForEach(["Standard", "Plus", "Premium", "Metal"], id: \.self) { option in
@@ -203,6 +210,23 @@ struct LarpPanel: View {
             .padding(.vertical, 8)
             .background(palette.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
+    }
+
+    private func nameField(_ title: String, text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(title)
+                .font(Typo.body(10))
+                .foregroundColor(palette.text3)
+
+            TextField(title, text: text)
+                .font(Typo.label(14))
+                .foregroundColor(palette.text)
+                .disableAutocorrection(true)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(palette.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Options
@@ -319,7 +343,8 @@ struct LarpPanel: View {
 
     private func syncFromState() {
         currency = state.primaryCurrency
-        nameText = state.data.persona.fullName
+        firstNameText = state.data.persona.firstName
+        lastNameText = state.data.persona.lastName
         plan = state.data.persona.plan
         hideBalance = state.data.hideBalance
         syncAmount()
@@ -338,7 +363,7 @@ struct LarpPanel: View {
     private func apply() {
         let value = Double(amountText.replacingOccurrences(of: ",", with: ".")) ?? 0
         state.setBalance(value, currency: currency)
-        state.updatePersona(name: nameText, plan: plan)
+        state.updatePersona(firstName: firstNameText, lastName: lastNameText, plan: plan)
         state.data.hideBalance = hideBalance
         amountFocused = false
         flashSaved()
