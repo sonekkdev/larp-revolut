@@ -19,7 +19,7 @@ struct HomeView: View {
                 topBar
                 hero
                 cardsBlock
-                    .padding(.bottom, 10)
+                    .padding(.bottom, 34)
                 accountsBlock
                 transactionsBlock
             }
@@ -85,24 +85,24 @@ struct HomeView: View {
             )
 
             RadialGradient(
-                colors: [Color(hex: 0x2F6BFF).opacity(0.30), Color(hex: 0x2F6BFF).opacity(0.0)],
+                colors: [Color(hex: 0x2F6BFF).opacity(0.34), Color(hex: 0x2F6BFF).opacity(0.0)],
                 center: UnitPoint(x: 0.50, y: 0.44),
                 startRadius: 0,
-                endRadius: 290
+                endRadius: 300
             )
 
             RadialGradient(
-                colors: [Color(hex: 0x6D5BFF).opacity(0.10), Color(hex: 0x6D5BFF).opacity(0.0)],
+                colors: [Color(hex: 0x6D5BFF).opacity(0.16), Color(hex: 0x6D5BFF).opacity(0.0)],
                 center: UnitPoint(x: 0.92, y: 0.02),
                 startRadius: 0,
-                endRadius: 240
+                endRadius: 250
             )
 
             RadialGradient(
-                colors: [Color(hex: 0x22D3EE).opacity(0.06), Color(hex: 0x22D3EE).opacity(0.0)],
+                colors: [Color(hex: 0x22D3EE).opacity(0.09), Color(hex: 0x22D3EE).opacity(0.0)],
                 center: UnitPoint(x: 0.08, y: 0.92),
                 startRadius: 0,
-                endRadius: 220
+                endRadius: 230
             )
 
             LinearGradient(
@@ -267,10 +267,10 @@ struct HomeView: View {
             Button(action: { showCard = true }) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 60, style: .continuous)
-                        .fill(Color(hex: 0x2F6BFF).opacity(0.16))
-                        .blur(radius: 42)
-                        .padding(.horizontal, 34)
-                        .offset(y: 14)
+                        .fill(Color(hex: 0x2F6BFF).opacity(0.22))
+                        .blur(radius: 46)
+                        .padding(.horizontal, 30)
+                        .offset(y: 16)
 
                     CardArtView(name: state.data.persona.fullName)
                 }

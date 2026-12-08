@@ -69,6 +69,7 @@ struct RootView: View {
 
             if showLarp {
                 LarpPanel(isPresented: $showLarp)
+                    .ignoresSafeArea()
                     .transition(.opacity)
                     .zIndex(2)
             }
